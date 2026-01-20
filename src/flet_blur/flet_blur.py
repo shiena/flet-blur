@@ -1,9 +1,13 @@
+from dataclasses import dataclass
 from enum import auto, Enum
 from typing import Optional
 
-from flet.core.colors import Colors
-from flet.core.control import Control
-from flet.core.types import ColorEnums, ColorValue
+from flet.controls.base_control import control
+from flet.controls.control import Control
+from flet.controls.colors import Colors
+from flet.controls.types import ColorValue
+
+__all__ = ["Blur", "WindowEffect"]
 
 
 class WindowEffect(Enum):
@@ -16,27 +20,14 @@ class WindowEffect(Enum):
     TABBED = auto()
 
 
+@control("flet_blur")
+@dataclass(kw_only=True)
 class Blur(Control):
     """
     Blur Control.
     """
 
-    def __init__(
-        self,
-        #
-        # Control
-        #
-        visible: Optional[bool] = None,
-        disabled: Optional[bool] = None,
-    ):
-        Control.__init__(
-            self,
-            visible=visible,
-            disabled=disabled,
-        )
-
-    def _get_control_name(self):
-        return "flet_blur"
+    blur_bgcolor: Optional[ColorValue] = None
 
     async def set_window_effect(
         self,
@@ -44,9 +35,8 @@ class Blur(Control):
         bgcolor: Optional[ColorValue] = Colors.TRANSPARENT,
         dark: Optional[bool] = True,
     ):
-        arg2 = bgcolor or Colors.TRANSPARENT
-        arg3 = dark or True
-        self._set_enum_attr("blurBgcolor", arg2, ColorEnums)
-        await self.invoke_method_async(
-            "setWindowEffect", {"effect": effect.name, "dark": str(arg3).lower()}
+        self.blur_bgcolor = bgcolor or Colors.TRANSPARENT
+        dark_value = dark if dark is not None else True
+        await self._invoke_method(
+            "setWindowEffect", {"effect": effect.name, "dark": str(dark_value).lower()}
         )

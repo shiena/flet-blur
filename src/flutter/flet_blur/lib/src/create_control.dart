@@ -1,24 +1,31 @@
 import 'package:flet/flet.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_acrylic/flutter_acrylic.dart';
 
 import 'flet_blur.dart';
 
-CreateControlFactory createControl = (CreateControlArgs args) {
-  switch (args.control.type) {
-    case "flet_blur":
-      return BlurControl(
-        parent: args.parent,
-        control: args.control,
-        backend: args.backend,
-      );
-    default:
-      return null;
+class FletBlurExtension extends FletExtension {
+  @override
+  void ensureInitialized() {
+    () async {
+      await Window.initialize();
+    }();
   }
-};
 
-void ensureInitialized() {
-  // nothing to initialize
-  () async {
-    await Window.initialize();
-  }();
+  @override
+  Widget? createWidget(Key? key, Control control) {
+    switch (control.type) {
+      case "flet_blur":
+        return BlurControl(key: key, control: control);
+      default:
+        return null;
+    }
+  }
 }
+
+// Keep old API for backward compatibility (deprecated)
+@Deprecated('Use FletBlurExtension instead')
+typedef CreateControlFactory = Widget? Function(dynamic args);
+
+@Deprecated('Use FletBlurExtension instead')
+CreateControlFactory createControl = (_) => null;

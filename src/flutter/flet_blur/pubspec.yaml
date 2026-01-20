@@ -9,7 +9,7 @@ environment:
   flutter: ">=1.17.0"
 
 dependencies:
-  flet: 0.27.0
+  flet: ^0.80.0
   flutter:
     sdk: flutter
   flutter_acrylic: ^1.1.4
