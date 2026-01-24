@@ -30,8 +30,8 @@ copyright = "Copyright (C) 2025 by KOGA Mitsuhiro"
 [tool.flet.app]
 path = "src"
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "flet[all]>=0.80.0",
 ]
 
