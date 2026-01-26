@@ -1,6 +1,6 @@
 [project]
 name = "flet-blur"
-version = "0.4.0"
+version = "0.4.1"
 description = "Blur control for Flet"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -27,9 +27,6 @@ Issues = "https://github.com/shiena/flet-blur/issues"
 dev = [
     "flet[all]>=0.80.0",
 ]
-
-[tool.poetry.group.dev.dependencies]
-flet = {extras = ["all"], version = ">=0.80.0"}
 
 [tool.setuptools]
 license-files = []

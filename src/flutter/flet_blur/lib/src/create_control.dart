@@ -22,10 +22,3 @@ class FletBlurExtension extends FletExtension {
     }
   }
 }
-
-// Keep old API for backward compatibility (deprecated)
-@Deprecated('Use FletBlurExtension instead')
-typedef CreateControlFactory = Widget? Function(dynamic args);
-
-@Deprecated('Use FletBlurExtension instead')
-CreateControlFactory createControl = (_) => null;
