@@ -7,7 +7,9 @@ Blur control for [Flet](https://flet.dev/) integrating [flutter_acrylic](https:/
 pip install flet-blur
 ```
 
-Please build once before running.
+**⚠️ Please build once before running.**<br>
+**⚠️ Please build once before running.**<br>
+**⚠️ Please build once before running.**<br>
 
 for windows user:
 
